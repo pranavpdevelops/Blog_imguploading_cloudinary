@@ -1,5 +1,4 @@
 
-
 * {
     margin: 0;
     padding: 0;
@@ -9,13 +8,9 @@
 body {
     font-family: "Inter", sans-serif;
     min-height: 100vh;
-    background: #f1f3f6;
+    background: #f8d5a0;
     padding: 50px 20px;
 }
-
-
-
-
 form {
     width: 650px;
     max-width: 100%;
@@ -31,20 +26,13 @@ form {
     gap: 22px;
 }
 
-
 input[type="text"] {
     width: 100%;
-
     padding: 16px 18px;
-
     border: 1px solid #d9dde3;
-
     border-radius: 10px;
-
     font-size: 16px;
-
     outline: none;
-
     transition: 0.25s;
 }
 
@@ -54,8 +42,6 @@ input[type="text"]:focus {
     box-shadow:
         0 0 0 4px rgba(249, 115, 22, 0.1);
 }
-
-
 
 textarea {
     width: 100%;
@@ -83,8 +69,6 @@ textarea:focus {
     box-shadow:
         0 0 0 4px rgba(249, 115, 22, 0.1);
 }
-
-
 
 input[type="file"] {
     width: 100%;
@@ -163,4 +147,22 @@ button:active {
     form {
         padding: 25px 20px;
     }
+}
+ input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid #d9dde3;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.25s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
 }

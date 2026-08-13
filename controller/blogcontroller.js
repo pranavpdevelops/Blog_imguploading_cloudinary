@@ -9,7 +9,9 @@ export const blogupload = async(req , res)=>{
          const blogs = await blog.create({
             name:req.body.name,
              description: req.body.description,
-             image: imageUrls   
+             image: imageUrls ,
+             user_id:req.user.id,
+               
 
          })
          res.status(201).json({
@@ -22,8 +24,25 @@ export const blogupload = async(req , res)=>{
 
       res.status(500).json({
         message: "Error creating blog",
-        error: error.message
+      
       });
    }
        
+}
+export const getBlogs = async (req, res) => {
+
+    try {
+
+        const blogs = await blog.find()
+
+        return res.status(200).json(blogs)
+
+    } catch (error) {
+
+        console.log(error)
+
+        return res.status(500).json({
+            message: "Failed to get blogs"
+        })
+    }
 }
