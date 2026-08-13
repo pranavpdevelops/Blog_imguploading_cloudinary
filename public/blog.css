@@ -6,42 +6,59 @@
     box-sizing: border-box;
 }
 
+
+
+
 body {
     font-family: "Inter", Arial, sans-serif;
     min-height: 100vh;
-    background: #f8d5a0;
-    color: #292626;
+    background: #fceab3;
+    color: #1f2937;
 }
+
+
+
 
 .navbar {
     width: 100%;
-    min-height: 70px;
-   background: linear-gradient(
-    135deg,
-    #fff7ed 0%,
-    #eddda1 50%,
-    #e9b272 100%
-);
+    min-height: 72px;
+
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 1000;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 50px;
-    border-bottom: 1px solid #eeeeee58;
-     box-shadow: 0 3px 15px rgba(24, 24, 24, 0.432);
+
+    padding: 0 7%;
+
+    background: rgba(238, 235, 230, 0.95);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 3px solid  #f97316;
+
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
 }
 
 
 
 
 .logo {
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 800;
-    color: #f97316;
-    letter-spacing: -0.5px;
+
+    color: #111827;
+
+    letter-spacing: -1px;
 }
+
+.logo::first-letter {
+    color: #f97316;
+}
+
+
 
 .nav-links {
     display: flex;
@@ -49,21 +66,36 @@ body {
     gap: 30px;
 }
 
+
 .nav-links a {
     position: relative;
-    color: #444;
+
+    color: #4b5563;
+
     text-decoration: none;
+
     font-size: 15px;
     font-weight: 600;
+
     padding: 8px 0;
+
     transition: 0.25s ease;
 }
 
 
+.nav-links a:hover {
+    color: #f97316;
+}
+
+
+
+
 .nav-links a:not(:last-child)::after {
     content: "";
+
     position: absolute;
-    left: 0;
+
+    left: 50%;
     bottom: 0;
 
     width: 0;
@@ -71,62 +103,105 @@ body {
 
     background: #f97316;
 
+    transform: translateX(-50%);
+
     transition: 0.25s ease;
 }
+
 
 .nav-links a:not(:last-child):hover::after {
     width: 100%;
 }
 
-.nav-links a:hover {
-    color: #f97316;
-}
+
 
 
 .nav-links a:last-child {
+    padding: 11px 22px;
+
     background: #f97316;
 
     color: white;
 
-    padding: 11px 22px;
+    border-radius: 9px;
 
-    border-radius: 8px;
-
-    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.2);
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.25);
 
     transition: 0.25s ease;
 }
 
+
 .nav-links a:last-child:hover {
     background: #ea580c;
+
     color: white;
+
     transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(249, 115, 22, 0.3);
+
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+}
+
+
+
+#main {
+    text-align: center;
+
+    margin: 55px auto 10px;
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    color: #111827;
+
+    letter-spacing: -1.5px;
+}
+
+
+#main + p {
+    text-align: center;
+
+    color: #6b7280;
+
+    margin-bottom: 35px;
+
+    font-size: 16px;
 }
 
 
 
 #blogs {
     width: 100%;
-    max-width: 1100px;
-    margin: 20px auto;
-    padding: 30px;
+
+    max-width: 1150px;
+
+    margin: 30px auto;
+
+    padding: 0 25px 60px;
+
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
+
+    gap: 30px;
 }
 
 
 #blogs > div {
-    background: white;
-    padding: 26px;
+    position: relative;
 
-    border-radius: 16px;
+    overflow: hidden;
 
-    border: 1px solid #eeeeee;
+    background: #ffffff;
+
+    padding: 28px;
+
+    border-radius: 18px;
+
+    border: 1px solid #e5e7eb;
 
     box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.582);
+        0 8px 25px rgba(15, 23, 42, 0.07);
 
     transition:
         transform 0.3s ease,
@@ -134,32 +209,65 @@ body {
 }
 
 
+#blogs > div::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #f97316,
+        #fb923c,
+        #fbbf24
+    );
+}
+
+
+
+
 #blogs > div:hover {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
 
     box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.10);
+        0 18px 40px rgba(15, 23, 42, 0.12);
 }
+
 
 #blogs h2 {
-    margin-bottom: 12px;
+    margin-bottom: 13px;
 
-    color: #f97316;
+    color: #111827;
 
-    font-size: 23px;
-    font-weight: 700;
+    font-size: 24px;
 
-    line-height: 1.3;
+    font-weight: 750;
+
+    line-height: 1.35;
+
+    transition: 0.25s ease;
 }
 
-#blogs p {
-    margin-bottom: 20px;
 
-    color: #666;
+#blogs > div:hover h2 {
+    color: #f97316;
+}
+
+
+
+#blogs p {
+    margin-bottom: 22px;
+
+    color: #6b7280;
 
     font-size: 15px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 
@@ -167,30 +275,41 @@ body {
 
 #blogs > div > div {
     display: flex;
+
     flex-wrap: wrap;
+
     gap: 12px;
 }
 
 
+
+
 #blogs img {
     width: 100%;
+
     max-width: 200px;
 
     height: 150px;
 
-    object-fit: cover;
-
-    border-radius: 10px;
-
     display: block;
 
-    transition: 0.3s ease;
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    border: 1px solid #e5e7eb;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
 }
+
 
 #blogs img:hover {
-    transform: scale(1.04);
-}
+    transform: scale(1.05);
 
+    filter: brightness(1.05);
+}
 
 
 
@@ -198,6 +317,24 @@ body {
     display: none;
 }
 
+
+
+
+#blogs:empty::after {
+    content: "No blogs available yet.";
+
+    display: block;
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    color: #9ca3af;
+
+    font-size: 18px;
+}
 
 
 
@@ -237,9 +374,9 @@ body {
 
 
     #main {
-        margin-top: 35px;
+        margin-top: 40px;
 
-        font-size: 28px;
+        font-size: 32px;
     }
 
 
@@ -248,21 +385,25 @@ body {
 
         padding: 0 15px 40px;
 
-        gap: 20px;
+        gap: 22px;
     }
 
 
     #blogs > div {
-        padding: 20px;
+        padding: 22px;
     }
 
 
     #blogs img {
         max-width: 100%;
 
-        height: 200px;
+        height: 210px;
     }
 }
+
+
+
+
 @media (max-width: 450px) {
 
     .nav-links {
@@ -276,6 +417,41 @@ body {
 
 
     #main {
-        font-size: 25px;
+        font-size: 27px;
     }
+
+
+    #blogs h2 {
+        font-size: 21px;
+    }
+}
+.blog-actions {
+    margin-top: 15px;
+}
+
+.edit-btn,
+.delete-btn {
+    border: none;
+    padding: 8px 15px;
+    margin-right: 8px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background: #f97316;
+}
+
+.edit-btn:hover {
+    background: #ea580c;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
 }

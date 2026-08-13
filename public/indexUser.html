@@ -7,129 +7,275 @@
 </head>
 
 <style>
+*/* =========================
+   RESET
+========================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
+
+/* =========================
+   BODY
+========================= */
+
 body {
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", Arial, sans-serif;
+
     min-height: 100vh;
-    background: #f8d5a0;
-    padding: 50px 20px;
-}
-h2 {
-    text-align: center;
-    margin-bottom: 25px;
-    font-size: 30px;
-    color: #222;
-}
-form {
-    width: 500px;
-    max-width: 100%;
-    margin: auto;
-    background: white;
-    padding: 40px;
-    border-radius: 18px;
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.12);
+
     display: flex;
     flex-direction: column;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff7ed 0%,
+        #fef3c7 50%,
+        #fed7aa 100%
+    );
+
+    padding: 50px 20px;
+
+    color: #1f2937;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+h2 {
+    margin-bottom: 25px;
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    color: #111827;
+
+    letter-spacing: -0.5px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+form {
+    width: 500px;
+
+    max-width: 100%;
+
+    margin: auto;
+
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, 0.10);
+
+    display: flex;
+
+    flex-direction: column;
+
     gap: 10px;
 }
 
 
+/* =========================
+   LABEL
+========================= */
+
 label {
-    font-size: 15px;
+    margin-top: 8px;
+
+    font-size: 14px;
+
     font-weight: 600;
-    color: #333;
+
+    color: #374151;
 }
 
+
+/* =========================
+   INPUTS
+========================= */
 
 input[type="text"],
 input[type="email"],
 input[type="password"] {
+
     width: 100%;
-    padding: 16px 18px;
+
+    padding: 15px 17px;
 
     border: 1px solid #d9dde3;
+
     border-radius: 10px;
 
-    font-size: 16px;
+    background: #ffffff;
+
+    color: #1f2937;
+
+    font-size: 15px;
+
     outline: none;
 
-    transition: 0.25s;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
 }
+
+
+/* Focus */
 
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus {
+
     border-color: #f97316;
 
     box-shadow:
-        0 0 0 4px rgba(249, 115, 22, 0.1);
+        0 0 0 4px rgba(249, 115, 22, 0.10);
 }
+
+
+/* =========================
+   BUTTON
+========================= */
+
 button {
     width: 100%;
-    padding: 16px;
-    margin-top: 10px;
+
+    padding: 15px;
+
+    margin-top: 15px;
+
     border: none;
+
     border-radius: 10px;
 
-    background: #f97316;
+    background: linear-gradient(
+        135deg,
+        #f97316,
+        #ea580c
+    );
+
     color: white;
+
     font-size: 16px;
+
     font-weight: 700;
+
     cursor: pointer;
 
-    transition: 0.25s;
+    box-shadow:
+        0 5px 15px rgba(249, 115, 22, 0.20);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
+
 button:hover {
-    background: #ea580c;
 
     transform: translateY(-2px);
 
     box-shadow:
-        0 8px 20px rgba(249, 115, 22, 0.3);
+        0 9px 22px rgba(249, 115, 22, 0.30);
 }
+
 
 button:active {
+
     transform: translateY(0);
+
+    box-shadow: none;
 }
 
+
+/* =========================
+   MESSAGE
+========================= */
 
 #message {
     width: 500px;
+
     max-width: 100%;
-    margin: 20px auto 0;
+
+    margin: 18px auto 0;
 
     text-align: center;
-    font-size: 15px;
+
+    font-size: 14px;
+
+    color: #6b7280;
 }
 
+
+/* =========================
+   BOTTOM TEXT
+========================= */
 
 body > p {
-    text-align: center;
+
     margin-top: 20px;
-    color: #555;
+
+    text-align: center;
+
+    color: #6b7280;
+
+    font-size: 14px;
 }
 
+
+/* =========================
+   LINK
+========================= */
 
 a {
     color: #f97316;
+
     font-weight: 600;
+
     text-decoration: none;
+
+    transition: 0.2s ease;
 }
 
+
 a:hover {
+    color: #ea580c;
+
     text-decoration: underline;
 }
 
 
+/* =========================
+   PLACEHOLDER
+========================= */
+
 ::placeholder {
     color: #9ca3af;
 }
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 700px) {
 
@@ -137,12 +283,28 @@ a:hover {
         padding: 30px 15px;
     }
 
+
     h2 {
-        font-size: 26px;
+        font-size: 27px;
     }
+
 
     form {
         padding: 25px 20px;
+
+        border-radius: 15px;
+    }
+
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 14px 15px;
+    }
+
+
+    button {
+        padding: 14px;
     }
 }
 </style>

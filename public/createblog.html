@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Update Blog</title>
+
+</head>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: "Inter", Arial, sans-serif;
+
+    min-height: 100vh;
+
+    background: #fceab3;
+
+    color: #1f2937;
+}
+
+.navbar {
+
+    width: 100%;
+
+    min-height: 72px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background:
+        rgba(238, 235, 230, 0.95);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom:
+        3px solid #f97316;
+
+    box-shadow:
+        0 4px 20px
+        rgba(15, 23, 42, 0.06);
+}
+
+.logo {
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    color: #111827;
+
+    letter-spacing: -1px;
+}
+
+
+.logo::first-letter {
+
+    color: #f97316;
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+.nav-links a {
+
+    position: relative;
+
+    color: #4b5563;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    padding: 8px 0;
+
+    transition: 0.25s ease;
+}
+
+
+.nav-links a:hover {
+
+    color: #f97316;
+}
+
+
+.nav-links a:not(:last-child)::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    background: #f97316;
+
+    transform:
+        translateX(-50%);
+
+    transition: 0.25s ease;
+}
+
+
+.nav-links a:not(:last-child):hover::after {
+
+    width: 100%;
+}
+
+.nav-links a:last-child {
+
+    padding: 11px 22px;
+
+    background: #f97316;
+
+    color: white;
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(249, 115, 22, 0.25);
+
+    transition: 0.25s ease;
+}
+
+
+.nav-links a:last-child:hover {
+
+    background: #ea580c;
+
+    color: white;
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(249, 115, 22, 0.3);
+}
+
+.form-container {
+
+    min-height:
+        calc(100vh - 72px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    padding:
+        60px 20px;
+}
+
+.form-card {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    background: #ffffff;
+
+    padding: 42px;
+
+    border-radius: 20px;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 12px 35px
+        rgba(15, 23, 42, 0.10);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.form-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #f97316,
+            #fb923c,
+            #fbbf24
+        );
+}
+
+
+#formTitle {
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    color: #111827;
+
+    letter-spacing: -1px;
+}
+
+.form-subtitle {
+
+    text-align: center;
+
+    color: #6b7280;
+
+    font-size: 15px;
+
+    margin-bottom: 35px;
+}
+
+.form-group {
+
+    margin-bottom: 24px;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #374151;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius: 10px;
+
+    background: #f9fafb;
+
+    color: #111827;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    outline: none;
+
+    transition:
+        border 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.form-group input[type="text"] {
+
+    height: 50px;
+}
+
+
+.form-group textarea {
+
+    min-height: 180px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+
+    background: #ffffff;
+
+    border-color: #f97316;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(249, 115, 22, 0.12);
+}
+
+.form-group input[type="file"] {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border:
+        1px dashed #f97316;
+
+    border-radius: 10px;
+
+    background: #fff7ed;
+
+    color: #4b5563;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+
+.form-group input[type="file"]::file-selector-button {
+
+    border: none;
+
+    padding: 9px 15px;
+
+    margin-right: 12px;
+
+    border-radius: 7px;
+
+    background: #f97316;
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+
+.form-group input[type="file"]::file-selector-button:hover {
+
+    background: #ea580c;
+}
+
+.form-group small {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+}
+
+.submit-btn {
+
+    width: 100%;
+
+    border: none;
+
+    padding: 15px 20px;
+
+    border-radius: 10px;
+
+    background: #f97316;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 18px
+        rgba(249, 115, 22, 0.25);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.submit-btn:hover {
+
+    background: #ea580c;
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 10px 22px
+        rgba(249, 115, 22, 0.3);
+}
+
+
+.submit-btn:active {
+
+    transform:
+        translateY(0);
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+
+        padding: 18px 20px;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+
+    .logo {
+
+        font-size: 23px;
+    }
+
+
+    .nav-links {
+
+        gap: 18px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+
+    .nav-links a {
+
+        font-size: 14px;
+    }
+
+
+    .nav-links a:last-child {
+
+        padding:
+            9px 18px;
+    }
+
+
+    .form-container {
+
+        padding:
+            40px 15px;
+    }
+
+
+    .form-card {
+
+        padding:
+            30px 22px;
+
+        border-radius: 16px;
+    }
+
+
+    #formTitle {
+
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .nav-links {
+
+        gap: 12px;
+    }
+
+
+    .nav-links a {
+
+        font-size: 13px;
+    }
+
+
+    .form-card {
+
+        padding:
+            28px 18px;
+    }
+
+
+    #formTitle {
+
+        font-size: 25px;
+    }
+
+
+    .form-group textarea {
+
+        min-height: 150px;
+    }
+}
+</style>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            BlogSpace
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/blog.html">
+                Blogs
+            </a>
+
+            <a href="/createblog.html">
+                Create Blog
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="form-container">
+
+        <div class="form-card">
+
+            <h2 id="formTitle">
+                Create New Blog
+            </h2>
+
+
+            <form id="blogform">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Blog Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter blog name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Write your blog description..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="images">
+                        Blog Images
+                    </label>
+
+                    <input
+                        type="file"
+                        id="images"
+                        multiple
+                        accept="image/*"
+                    >
+                    <small>
+                        You can select up to 3 images
+                    </small>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="submit-btn"
+                >
+                    Create Blog
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
